@@ -66,7 +66,7 @@ BEGIN
   ) VALUES (
     v_order_id, auth.uid(), p_seller_id, trim(p_buyer_name), trim(p_buyer_phone),
     trim(p_buyer_city), nullif(trim(p_buyer_address), ''), nullif(trim(p_buyer_note), ''),
-    v_total, 'MGA', 'pending', encode(gen_random_bytes(32), 'hex'),
+    v_total, 'MGA', 'pending', gen_random_uuid()::text,
     p_delivery_method, p_payment_method, 'unpaid'
   );
 
